@@ -1,0 +1,6 @@
+{
+  "name": "Cricket Scorer",
+  "description": "Ball-by-ball cricket scoring application with live match tracking, full scorecard, match history, and offline persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

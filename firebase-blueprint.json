@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Permanent verified player and scorer profile keyed by UID",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "isVerified": { "type": "boolean" },
+        "role": { "type": "string" },
+        "battingStyle": { "type": "string" },
+        "bowlingStyle": { "type": "string" },
+        "stats": { "type": "object" },
+        "pastMatchIds": { "type": "array" },
+        "avatar": { "type": "string" },
+        "statsClearedAt": { "type": "number" }
+      },
+      "required": ["id", "name"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Cricket match record with ball-by-ball score tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "shareCode": { "type": "string" },
+        "status": { "type": "string" },
+        "hostUserId": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Collection of permanent verified user accounts"
+    },
+    "matches/{matchId}": {
+      "schema": "Match",
+      "description": "Collection of cricket matches"
+    }
+  }
+}
